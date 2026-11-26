@@ -14,7 +14,7 @@
   <h2>曲目列表</h2>
   {% if tunes %}
   <table>
-    <tr><th>曲名</th><th>纸带格数</th><th>同音孔距</th><th>音符组数</th><th>已打孔数</th><th></th></tr>
+    <tr><th>曲名</th><th>纸带格数</th><th>同音孔距</th><th>音符组数</th><th>已打孔数</th><th>版本</th><th>排样状态</th><th>操作</th></tr>
     {% for t in tunes %}
     <tr>
       <td>{{ t.name }}</td>
@@ -22,7 +22,17 @@
       <td>{{ t.min_spacing }}</td>
       <td>{{ t.ngroups }}</td>
       <td>{{ t.npunches }}</td>
-      <td><a href="{{ url_for('tune_page', tid=t.id) }}">打开</a></td>
+      <td>v{{ t.version }}</td>
+      <td>
+        {% if t.job_status == 'queued' %}<span class="badge badge-queued">排队中</span>
+        {% elif t.job_status == 'running' %}<span class="badge badge-running">计算中</span>
+        {% else %}<span class="badge badge-idle">空闲</span>{% endif %}
+      </td>
+      <td class="nowrap">
+        <a href="{{ url_for('score_page', tid=t.id) }}">改谱</a>
+        ·
+        <a href="{{ url_for('punch_page', tid=t.id) }}">打孔</a>
+      </td>
     </tr>
     {% endfor %}
   </table>

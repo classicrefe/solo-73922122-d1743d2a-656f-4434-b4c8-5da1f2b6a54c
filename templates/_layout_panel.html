@@ -1,0 +1,11 @@
+{# 排样区：初次渲染与后续轮询都由 static/layout.js 依据 state JSON 绘制，
+   轮询只刷新本面板，不碰页面上的表单，未提交内容得以保留。 #}
+<section class="card layout-card" id="layout-panel"
+         data-tune-id="{{ tune.id }}"
+         data-state-url="{{ url_for('tune_state', tid=tune.id) }}"
+         data-solve-url="{{ url_for('solve_now', tid=tune.id) }}"
+         data-poll-ms="{{ poll_ms }}"
+         data-initial='{{ state | tojson }}'>
+  <noscript><p class="warn">排样区自动更新需要启用 JavaScript。</p></noscript>
+</section>
+<script src="{{ url_for('static', filename='layout.js') }}" defer></script>

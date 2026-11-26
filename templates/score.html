@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_tabs.html" import work_tabs %}
+{% block title %}{{ tune.name }} · 改谱{% endblock %}
+{% block content %}
+{{ work_tabs(tune, 'score') }}
+
+<section class="card">
+  <h2>① 纸带参数（保存后后台自动重排，无需等待）</h2>
+  <form method="post" action="{{ url_for('update_meta', tid=tune.id) }}" class="inline-form">
+    <label>曲名 <input name="name" value="{{ tune.name }}"></label>
+    <label>纸带格数 <input name="strip_length" type="number" min="1" value="{{ tune.strip_length }}" required></label>
+    <label>同音孔最小间距 <input name="min_spacing" type="number" min="1" max="{{ max_spacing }}" value="{{ tune.min_spacing }}" required></label>
+    <button type="submit">保存参数</button>
+  </form>
+  <p class="hint">同音孔最小间距：相同音名的两个孔在纸带上至少相隔的格数（1～{{ max_spacing }}）。</p>
+</section>
+
+<section class="card">
+  <h2>② 音符组（同一拍格的音算一组，最多 {{ max_groups }} 组）</h2>
+  <form method="post" action="{{ url_for('save_groups', tid=tune.id) }}">
+    <textarea name="groups_text" rows="12" spellcheck="false"
+      placeholder="每行一组：拍格: 音名1 音名2 …&#10;例如：&#10;1: C4 E4&#10;3: G4&#10;5: C5">{{ groups_text }}</textarea>
+    <button type="submit">保存曲谱（后台重排）</button>
+  </form>
+  <p class="hint">拍格须严格递增且落在 1～{{ tune.strip_length }}；音名如 C4、F#3、Bb5（降号自动转等音升号），也可用 0-127 的 MIDI 音高数字。保存期间可继续编辑，连续保存只补算最新版本。</p>
+</section>
+
+{% include "_layout_panel.html" %}
+
+<form method="post" action="{{ url_for('delete_tune', tid=tune.id) }}"
+      onsubmit="return confirm('确定删除该曲目及其全部数据？');">
+  <button type="submit" class="danger">删除曲目</button>
+</form>
+{% endblock %}

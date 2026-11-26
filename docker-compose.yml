@@ -1,6 +1,9 @@
 services:
   web:
     build: .
+    # 单实例：后台求解线程与 SQLite 任务表依赖单进程，请勿扩容 replicas
+    deploy:
+      replicas: 1
     ports:
       - "8000:8000"
     environment:
@@ -8,7 +11,7 @@ services:
       SEED_DEMO: "1"          # 首次启动写入《小星星》示例；置 0 关闭
       # SECRET_KEY: 请在生产环境设置
     volumes:
-      - musicbox-data:/data   # SQLite 数据持久化
+      - musicbox-data:/data   # SQLite 数据与求解任务状态持久化
     restart: unless-stopped
 
 volumes:

@@ -1,0 +1,10 @@
+{% macro work_tabs(tune, active) %}
+<nav class="work-tabs">
+  <a href="{{ url_for('score_page', tid=tune.id) }}"
+     class="work-tab {% if active == 'score' %}on{% endif %}">📝 改谱页</a>
+  <a href="{{ url_for('punch_page', tid=tune.id) }}"
+     class="work-tab {% if active == 'punch' %}on{% endif %}">🕳 打孔页</a>
+  <span class="version-tag">当前版本 v{{ tune.version }}</span>
+  <a class="back-link" href="{{ url_for('index') }}">← 返回曲目列表</a>
+</nav>
+{% endmacro %}
